@@ -53,6 +53,13 @@ kubectl apply -f k8s/deployment.yaml
 kubectl apply -f k8s/service.yaml
 ```
 
+### Option B: Deploy using Terraform (IaC)
+```cmd
+cd terraform
+terraform init
+terraform apply -auto-approve
+```
+
 ### Verification
 ```cmd
 kubectl get pods
