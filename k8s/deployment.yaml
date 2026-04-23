@@ -20,6 +20,18 @@ spec:
         imagePullPolicy: Never # Use local image since we aren't pushing to a registry
         ports:
         - containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
         resources:
           limits:
             memory: "128Mi"
