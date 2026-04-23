@@ -1,6 +1,12 @@
-# Smart Expense Tracker
+# Smart Expense Tracker (Premium Edition) ✨
 
-A full-stack DevOps demonstration application with Docker, Jenkins CI/CD, and Kubernetes orchestration.
+A modernized, AI-enhanced full-stack DevOps demonstration application featuring a Glassmorphism UI, real-time analytics, and automated expense categorization.
+
+## Key Features
+- **Smart Categorization**: Automatically identifies expense types (Food, Transport, Bills, etc.) based on descriptions.
+- **Interactive Analytics**: Dynamic doughnut charts powered by Chart.js.
+- **Premium UI**: Sleek dark-mode dashboard with backdrop-blur effects and fluid animations.
+- **DevOps Ready**: Fully containerized with Docker, Jenkins Pipeline, and Kubernetes manifests.
 
 ## Review 1: Build + Docker + CI/CD
 
