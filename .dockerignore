@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.git
+.dockerignore
+Dockerfile
+k8s
+Jenkinsfile
+README.md

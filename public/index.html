@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Expense Tracker</h1>
+            <p>Track your spending seamlessly</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card add-expense">
+                <h2>Add New Expense</h2>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label for="title">Description</label>
+                        <input type="text" id="title" placeholder="e.g., Groceries" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount ($)</label>
+                        <input type="number" id="amount" placeholder="e.g., 50.00" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn">Add Expense</button>
+                    <div id="status-message"></div>
+                </form>
+            </div>
+
+            <div class="card expense-list">
+                <h2>Recent Expenses</h2>
+                <div id="expenses-container">
+                    <p class="empty-state">No expenses recorded yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('expense-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const amount = document.getElementById('amount').value;
+            const statusMessage = document.getElementById('status-message');
+
+            try {
+                const response = await fetch('/api/expenses', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ title, amount })
+                });
+
+                if (response.ok) {
+                    statusMessage.textContent = 'Expense added successfully!';
+                    statusMessage.className = 'success';
+                    document.getElementById('expense-form').reset();
+                    loadExpenses();
+                    setTimeout(() => statusMessage.textContent = '', 3000);
+                } else {
+                    throw new Error('Failed to add expense');
+                }
+            } catch (error) {
+                statusMessage.textContent = 'Error: ' + error.message;
+                statusMessage.className = 'error';
+            }
+        });
+
+        async function loadExpenses() {
+            try {
+                const response = await fetch('/api/expenses');
+                const expenses = await response.json();
+                const container = document.getElementById('expenses-container');
+                
+                if (expenses.length === 0) {
+                    return;
+                }
+
+                container.innerHTML = expenses.reverse().map(exp => `
+                    <div class="expense-item">
+                        <span class="expense-title">${exp.title}</span>
+                        <span class="expense-amount">$${exp.amount.toFixed(2)}</span>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading expenses:', error);
+            }
+        }
+
+        loadExpenses();
+    </script>
+</body>
+</html>
