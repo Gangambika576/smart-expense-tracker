@@ -27,7 +27,7 @@ git push -u origin main
 ### 3. Docker Build & Jenkins Execution
 - Configure Jenkins to point to your GitHub repo.
 - Run the Jenkins Pipeline job (ensure it detects the `Jenkinsfile`).
-- This will execute `npm install` and run `docker build`.
+- This will automatically execute: `Checkout` → `npm install` → `docker build` → `kubectl apply`.
 - To manually verify the image:
 ```cmd
 docker images | findstr smart-expense-tracker

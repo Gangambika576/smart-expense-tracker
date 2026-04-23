@@ -29,12 +29,13 @@ pipeline {
             }
         }
 
-        // Optional push stage - uncomment and provide valid registry if needed
-        // stage('Docker Push') {
-        //     steps {
-        //         echo 'Pushing Docker Image...'
-        //         // bat "docker push ${env.DOCKER_IMAGE}:${env.DOCKER_TAG}"
-        //     }
-        // }
+        stage('Kubernetes Deploy') {
+            steps {
+                echo 'Deploying to Kubernetes...'
+                // Using bat to run kubectl apply
+                bat 'kubectl apply -f k8s/'
+                echo 'Deployment complete!'
+            }
+        }
     }
 }
